@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=login" />
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=shopping_cart" />
+    <title>LaceOn-Header</title>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding-top: 80px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #fff;
+            border-bottom: 1px solid #e5e5e5;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* logo  */
+        .logo img {
+            height: 42px;
+        }
+
+        /* Nav */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            color: #111;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #1a4db8;
+        }
+
+        /* right */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* logout btn */
+        .header-right button {
+            border: 1px solid #777;
+            background: transparent;
+            padding: 6px 14px;
+            font-size: 13px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .header-right button:hover {
+            background: #f2f2f2;
+        }
+
+        /* login */
+        #loginLink {
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #111;
+        }
+
+        #loginLink:hover {
+            color: #1a4db8;
+        }
+
+        /* icons */
+        .material-icons,
+        .material-symbols-outlined {
+            font-size: 22px;
+            cursor: pointer;
+            color: #111;
+        }
+
+        .material-icons:hover,
+        .material-symbols-outlined:hover {
+            color: #1a4db8;
+        }
+
+        /* search */
+        #searchBox {
+            position: absolute;
+            top: 75px;
+            right: 90px;
+            width: 240px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+            display: none;
+        }
+
+        .material-icons {
+            font-size: 28px;
+            color: #333;
+        }
+
+        .menu-icon {
+            display: none;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* pc */
+        @media (max-width: 992px) {
+
+            body {
+                padding-top: 70px;
+            }
+
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                width: 100%;
+                display: none;
+                margin-top: 15px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                background: #fff;
+                padding: 15px 0;
+                border-top: 1px solid #ddd;
+            }
+
+            nav ul li {
+                text-align: center;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .header-right {
+                gap: 12px;
+            }
+
+            #searchBox {
+                right: 20px;
+                top: 70px;
+                width: 90%;
+            }
+        }
+
+        /* mobile */
+        @media (max-width: 576px) {
+
+            .logo img {
+                height: 34px;
+            }
+
+            .header-right button {
+                padding: 5px 10px;
+                font-size: 12px;
+            }
+
+            .material-icons,
+            .material-symbols-outlined {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="home.html">
+                    <img src="https://laceon.in/cdn/shop/files/Lace_on_name-01.png?v=1686999526&width=280" alt="LaceOn">
+                </a>
+            </div>
+
+            <nav id="navMenu">
+                <span class="material-icons menu-icon" onclick="toggleMenu()">menu</span>
+                <ul>
+                    <li><a href="home.html">SHOP</a></li>
+                    <li><a href="#">SHOES FOR MEN</a></li>
+                    <li><a href="#">SHOES FOR WOMEN</a></li>
+                    <li><a href="#">TSHIRTS</a></li>
+                    <li><a href="#">TRACK ORDER</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+
+                <button id="addBtn" onclick="goToProduct()">Add</button>
+                <button onclick="logout()" id="logoutBtn"
+                    style="width: 80px; padding: 8px 20px; font-size: 14px; margin-left: 10px;">Logout</button>
+
+                <span class="material-icons search-icon" onclick="toggleSearch()">search</span>
+                <input type="text" id="searchBox" placeholder="Search products...">
+
+                <!-- <a href="login.html" id="loginLink">
+                    v<span class="material-symbols-outlined" id="loginIcon"> login </span>
+                    <span id="loginIcon" style="font-size: larger; font-weight:bold;">Login</span>
+                </a> -->
+
+                <a href="fav.html">
+                    <span class="material-icons">favorite_border</span>
+                    <span id="favCount"
+                        style="position:absolute;top:20px;right:55px;background:red;color:white;font-size:10px;padding:2px 5px;border-radius:50%;display:none;">
+                    </span>
+                </a>
+
+                <a href="Addtocart.html" class="cart-wrapper">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <script>
+        // update header on login status
+        function updateHeader() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const addBtn = document.getElementById('addBtn');
+            const loginLink = document.getElementById('loginLink');
+            const loginIcon = document.getElementById('loginIcon');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            if (currentUser && currentUser.loggedIn) {
+
+                logoutBtn.style.display = "inline-block";
+
+                if (currentUser.role === "admin") {
+                    addBtn.style.display = "block";
+                } else {
+                    addBtn.style.display = "none";
+                }
+
+                loginIcon.textContent = currentUser.name;
+                loginIcon.style.fontSize = "13px";
+                loginIcon.style.fontWeight = "600";
+                loginLink.href = "login.html";
+
+                loginLink.onclick = function (e) {
+                    e.preventDefault();
+                };
+
+            } else {
+                loginIcon.textContent = "login";
+                loginLink.href = "login.html";
+                logoutBtn.style.display = "none";
+                addBtn.style.display = "none";
+            }
+        }
+
+        function toggleMenu() {
+            const nav = document.getElementById("navMenu");
+            nav.style.display = nav.style.display === "block" ? "none" : "block";
+        }
+
+        function toggleSearch() {
+            const searchBox = document.getElementById('searchBox');
+            searchBox.style.display = searchBox.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function logout() {
+            if (confirm("Do you want to logout?")) {
+                localStorage.removeItem("currentUser");
+                window.location.href = "login.html";
+            }
+        }
+
+        function goToProduct() {
+            window.location.href = 'add-product.html';
+        }
+
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+
+        function goTofav() {
+            window.location.href = 'fav.html';
+        }
+
+        function updateFavCount() {
+            const fav = JSON.parse(localStorage.getItem("favProducts")) || [];
+            const favCount = document.getElementById("favCount");
+
+            if (!favCount) return;
+
+            if (fav.length > 0) {
+                favCount.style.display = "inline-block";
+                favCount.textContent = fav.length;
+            } else {
+                favCount.style.display = "none";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", updateFavCount);
+        document.addEventListener("DOMContentLoaded", updateCartCount);
+
+
+    </script>
+
+</body>
+
+</html>
